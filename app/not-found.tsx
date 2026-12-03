@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <HomeLayout {...homeOptions()}>
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-fd-foreground">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-fd-foreground">
         <p className="text-sm text-fd-muted-foreground">404</p>
         <h1 className="mt-2 text-4xl sm:text-5xl font-bold tracking-tight">Page not found</h1>
         <p className="mt-6 text-lg text-fd-muted-foreground">
@@ -37,7 +37,7 @@ export default function NotFound() {
             Docs
           </Link>
         </div>
-      </main>
+      </div>
     </HomeLayout>
   );
 }

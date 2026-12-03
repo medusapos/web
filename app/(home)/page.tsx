@@ -52,7 +52,7 @@ export default function HomePage() {
   });
 
   return (
-    <main className="max-w-6xl mx-auto px-4 sm:px-6 text-fd-foreground">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 text-fd-foreground">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeJsonLd(siteConfig)) }}
@@ -306,6 +306,6 @@ export default function HomePage() {
           <a href={siteConfig.githubUrl} className="py-2.5 underline">Source on GitHub</a>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
