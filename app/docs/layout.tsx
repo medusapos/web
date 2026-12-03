@@ -9,8 +9,8 @@ export default function Layout({ children }: LayoutProps<'/docs'>) {
   // Sidebar links fetch on click, so first load does not prefetch every docs page.
   return (
     <DocsLayout tree={source.getPageTree()} {...base} links={links} sidebar={{ prefetch: false }}>
-      {/* DocsPage renders no <main>; display: contents keeps its children in DocsLayout's grid. */}
-      <main className="contents">{children}</main>
+      {/* DocsPage renders the page's <main> (fumadocs-ui 16); a wrapper <main> here would nest a second one (backlog item 109). */}
+      {children}
     </DocsLayout>
   );
 }
