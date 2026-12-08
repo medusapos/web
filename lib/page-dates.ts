@@ -9,6 +9,7 @@ import { existsSync, readFileSync } from 'node:fs';
 export const PAGE_DATE_FALLBACK: Record<string, string> = {
   'app/(home)/page.tsx': '2026-10-07T16:46:29+02:00',
   'content/docs/at-the-till.mdx': '2026-10-07T16:46:29+02:00',
+  'content/docs/barcode-scanners.mdx': '2026-12-08T06:12:02+01:00',
   'content/docs/changelog.mdx': '2026-10-07T16:46:29+02:00',
   'content/docs/index.mdx': '2026-10-07T16:46:29+02:00',
   'content/docs/limitations.mdx': '2026-10-07T16:46:29+02:00',

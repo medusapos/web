@@ -83,7 +83,7 @@ test('the pay steps follow the hosted app\'s Checkout', () => {
 test('docs sidebar lists the store-owner pages in order', () => {
   const meta = JSON.parse(readFileSync(new URL('../content/docs/meta.json', import.meta.url), 'utf8'));
   assert.deepEqual(meta.pages, [
-    'index', 'quick-start', 'plugin-setup', 'at-the-till', 'registers',
+    'index', 'quick-start', 'plugin-setup', 'at-the-till', 'barcode-scanners', 'registers',
     'troubleshooting', 'limitations', 'changelog',
   ]);
 });
@@ -905,4 +905,15 @@ test('on a phone the hero lede is one sentence and the rest sits under the butto
   assert.ok(phone < home.indexOf('The web app needs a store on'), 'lede: phone copy before the fine print');
   assert.ok(home.slice(phone, phone + 300).includes(second), 'lede: phone copy is the second sentence, unchanged');
   assert.equal(home.split(second).length - 1, 2, 'lede: the second sentence appears twice, once per width');
+});
+
+test('the barcode scanner page stays at /docs/barcode-scanners', () => {
+  // The app's Settings › Barcode Scanning "Scanner setup guide" link opens this URL; never move it.
+  const scanners = readFileSync(new URL('../content/docs/barcode-scanners.mdx', import.meta.url), 'utf8');
+  assert.match(scanners, /^title: Barcode scanners$/m, 'barcode-scanners: title');
+  assert.ok(scanners.includes('Source: medusapos/app@e6e9e798'), 'barcode-scanners: source');
+  for (const heading of ['## Connect a keyboard scanner', '## Test a scan', '## Connect a scanner directly', '## If a scan doesn\'t come through']) {
+    assert.ok(scanners.includes(heading), heading);
+  }
+  assert.ok(!/WooCommerce|WCPOS|wizard/i.test(scanners), 'barcode-scanners: MedusaPOS facts only');
 });
