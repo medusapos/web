@@ -27,10 +27,10 @@ The POS tells a scan from typing by its speed and length. Two settings set those
 
 | Setting | What it does | Default | Allowed |
 | --- | --- | --- | --- |
-| **Average time between keys** | The slowest average gap between keys that still counts as a scan. | 24 ms | 10–500 ms |
-| **Minimum barcode length** | The shortest code that counts as a scan. | 3 characters | 1–64 |
-| **Prefix** | One character your scanner adds before each code. The POS strips it. | Empty | One character |
-| **Suffix** | One character your scanner adds after each code. The POS strips it. | Empty | One character |
+| **Barcode Average Time Input Threshold (ms)** | The slowest average gap between keys that still counts as a scan. | 24 ms | 10–500 ms |
+| **Barcode Minimum Length** | The shortest code that counts as a scan. | 3 characters | 1–64 |
+| **Barcode Scanner Prefix** | One character your scanner adds before each code. The POS strips it. | Empty | One character |
+| **Barcode Scanner Suffix** | One character your scanner adds after each code. The POS strips it. | Empty | One character |
 
 **Reset to defaults** puts all four back.
 
@@ -45,7 +45,7 @@ The test panel in **Barcode Scanning** shows what the POS read from a scan and w
    - The verdict and the timing chart of the gaps between keys show why the scan was or wasn't recognised.
    - **Recent attempts** lists your earlier tries.
 
-Use the timing to tune **Average time between keys** and **Minimum barcode length**, then scan again to check.
+Use the timing to tune **Barcode Average Time Input Threshold (ms)** and **Barcode Minimum Length**, then scan again to check.
 
 ## Connect a scanner directly
 
@@ -74,6 +74,6 @@ Scan sounds are off by default. Turn them on to choose a sound theme and volume,
 ## If a scan doesn't come through
 
 - **Nothing happens when you scan:** make sure the cursor isn't in another text field, then [test a scan](#test-a-scan) to see what the POS received.
-- **Scans come through as typed text, or are cut short:** check the test panel's timing. Raise **Average time between keys** if your scanner is slower than it, or lower **Minimum barcode length** if your codes are shorter.
-- **The scanner adds extra characters:** set the **Prefix** or **Suffix** to the character it adds.
+- **Scans come through as typed text, or are cut short:** check the test panel's timing. Raise **Barcode Average Time Input Threshold (ms)** if your scanner is slower than it, or lower **Barcode Minimum Length** if your codes are shorter.
+- **The scanner adds extra characters:** set **Barcode Scanner Prefix** or **Barcode Scanner Suffix** to the character it adds.
 - **The direct-connection buttons are missing:** your browser doesn't offer WebHID or Web Serial. Use the scanner as a keyboard instead.
