@@ -1,0 +1,79 @@
+---
+title: Barcode scanners
+description: Pair a barcode scanner, test a scan, connect one directly in the web app, scan with the camera, and fix scans that don't come through.
+---
+{/* Source: medusapos/app@e6e9e798, Settings › Barcode Scanning (keyboard scanner thresholds, test panel, Direct connection sheet, camera, sounds), as listed for queue item af5a (front desk ruling 2026-12-08). The app's "Scanner setup guide" link opens this page, so its URL must not change. */}
+
+Almost every barcode scanner works with MedusaPOS as a keyboard: pair it, then scan. This page takes a scanner from pairing to its first scan, and shows what to change when a scan doesn't come through.
+
+Everything here is in **Settings › Barcode Scanning** on the till. These settings are saved on this till only, so set them on each till that has a scanner.
+
+## Ways to scan
+
+- **Keyboard scanner:** how almost every scanner works, on every platform. The scanner types the barcode and the POS tells the scan from typing. See [Connect a keyboard scanner](#connect-a-keyboard-scanner).
+- **Direct connection (advanced):** the web app connects to a USB or Bluetooth serial scanner itself, in Chrome or Edge on desktop. See [Connect a scanner directly](#connect-a-scanner-directly).
+- **Camera:** no scanner needed. See [Scan with the camera](#scan-with-the-camera).
+
+## Connect a keyboard scanner
+
+1. Pair the scanner in your device's own settings, as a Bluetooth or USB keyboard.
+2. Open the **Sale** screen and scan a product's barcode. The POS recognises the scan automatically.
+
+If the product didn't come up, [test a scan](#test-a-scan) to see what the POS received.
+
+### How the POS tells a scan from typing
+
+The POS tells a scan from typing by its speed and length. Two settings set those limits, and two more handle characters your scanner adds:
+
+| Setting | What it does | Default | Allowed |
+| --- | --- | --- | --- |
+| **Average time between keys** | The slowest average gap between keys that still counts as a scan. | 24 ms | 10–500 ms |
+| **Minimum barcode length** | The shortest code that counts as a scan. | 3 characters | 1–64 |
+| **Prefix** | One character your scanner adds before each code. The POS strips it. | Empty | One character |
+| **Suffix** | One character your scanner adds after each code. The POS strips it. | Empty | One character |
+
+**Reset to defaults** puts all four back.
+
+## Test a scan
+
+The test panel in **Barcode Scanning** shows what the POS read from a scan and why it did or didn't count.
+
+1. Click or tap the **Keypress Event** field.
+2. Scan a barcode.
+3. Read the result:
+   - **Detected Barcode** shows the code the POS read.
+   - The verdict and the timing chart of the gaps between keys show why the scan was or wasn't recognised.
+   - **Recent attempts** lists your earlier tries.
+
+Use the timing to tune **Average time between keys** and **Minimum barcode length**, then scan again to check.
+
+## Connect a scanner directly
+
+Direct connection is for the web app only, in a browser that offers WebHID or Web Serial: Chrome and Edge on desktop. It isn't available in the iOS or Android app; there, use the scanner as a keyboard.
+
+1. In **Barcode Scanning**, choose **Connect a scanner directly (advanced)**. The **Direct connection** sheet opens.
+2. Choose how your scanner connects:
+   - **Connect over USB** pairs a USB scanner in HID POS mode.
+   - **Connect over Bluetooth serial** pairs a Bluetooth serial (SPP) scanner.
+3. Pick your scanner in the browser's own device chooser.
+
+Connected scanners are remembered and listed in the sheet. To remove one, open its menu and choose **Remove**.
+
+### If your scanner isn't in the list
+
+If a Bluetooth serial scanner doesn't show in the browser's list, choose **My scanner isn't in the list** and enter the scanner's Bluetooth service-class UUID, from its manual.
+
+## Scan with the camera
+
+Turn on **Use camera** (it's off by default). A camera button then shows beside the search box on the **Sale** screen. The first time you use it, your browser or device asks for permission to use the camera. Drag the viewfinder to change its height.
+
+## Sounds
+
+Scan sounds are off by default. Turn them on to choose a sound theme and volume, and to switch the success and failure sounds on or off separately. Each has a preview button. In the iOS and Android app you can also turn on a failure vibration.
+
+## If a scan doesn't come through
+
+- **Nothing happens when you scan:** make sure the cursor isn't in another text field, then [test a scan](#test-a-scan) to see what the POS received.
+- **Scans come through as typed text, or are cut short:** check the test panel's timing. Raise **Average time between keys** if your scanner is slower than it, or lower **Minimum barcode length** if your codes are shorter.
+- **The scanner adds extra characters:** set the **Prefix** or **Suffix** to the character it adds.
+- **The direct-connection buttons are missing:** your browser doesn't offer WebHID or Web Serial. Use the scanner as a keyboard instead.

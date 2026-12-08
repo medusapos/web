@@ -8,7 +8,7 @@ const sitemap = readFileSync('.next/server/app/sitemap.xml.body', 'utf8');
 const blocks = sitemap.match(/<url>[\s\S]*?<\/url>/g) ?? [];
 
 test('every sitemap url has one lastmod', () => {
-  assert.equal(blocks.length, 9);
+  assert.equal(blocks.length, 10);
   for (const block of blocks) {
     assert.equal((block.match(/<lastmod>/g) ?? []).length, 1);
   }
