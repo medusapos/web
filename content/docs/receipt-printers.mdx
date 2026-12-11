@@ -1,0 +1,88 @@
+---
+title: Receipt printers
+description: Print receipts through the print dialog, add an Epson or Star network printer, open the cash drawer, and fix a printer the till can't reach.
+---
+{/* Source: medusapos/app@5ee0052b, Settings › Printing (apps/expo/components/printers-group.tsx, receipt-templates.tsx; lib/printers.ts refusals, thermal-printing.ts network and drawer rules, lan-printer-fetch.ts), the paid screen's Template and Printer pickers (components/receipt-pickers.tsx), Cart Settings' auto-print switch, and TallyUI 6.24 PrinterForm and network sinks (ports and HTTPS), for queue item K5a (front desk ruling 2026-12-11). The app's Settings › Printing "Having trouble?" link opens this page, so its URL must not change. */}
+
+Every till can print receipts through its print dialog, with no setup. An Epson or Star receipt printer on your network can also take thermal receipts directly and open the cash drawer. This page covers both, and what to check when a printer doesn't print.
+
+Everything here is in **Settings › Printing** on the till. Printers and template choices are saved on this till only, so set them up on each till.
+
+## Ways to print
+
+- **Print dialog:** built in, on every till. The browser's print dialog in the web app, or the system print dialog in the iOS and Android app. Use any printer your device can already print to. See [Print a receipt](#print-a-receipt).
+- **Network printer:** an Epson or Star receipt printer on the same network as the till, in the web app or the iOS app. The till sends thermal receipts to it directly and can open its cash drawer. See [Add a network printer](#add-a-network-printer).
+
+USB and Bluetooth receipt printers aren't supported yet. Connect them to your computer and print through the print dialog instead. The Android app can't use network printers yet either.
+
+## Print a receipt
+
+After a sale, the receipt shows two pickers above it:
+
+- **Template:** **Standard Receipt** (a full-page receipt), **Thermal Receipt (80mm)** or **Thermal Receipt (58mm)** (a receipt-roll layout).
+- **Printer:** **Auto — Print dialog**, or, for a Thermal template, one of your network printers.
+
+Tap **Print receipt**. With the print dialog, choose the printer and paper size there. With a network printer, the receipt goes straight to it.
+
+To print every sale, turn on **Automatically print receipt after checkout** in **Cart Settings**, the sliders button on the cart. It is off by default and is saved on this till only. Each sale then prints with the template and printer picked on the receipt.
+
+In **Settings › Printing**, the **Receipt templates** list shows each template with its printer. In the web app, **Preview** shows a Thermal template with a sample sale. In the iOS and Android app, **Test print** sends that sample sale to the print dialog.
+
+## Add a network printer
+
+You need the printer's IP address. Most receipt printers print it on their status sheet: check your printer's manual for the button to hold.
+
+1. In **Settings › Printing**, under **Printers**, choose **Add printer**.
+2. Fill in the form:
+
+| Setting | What to choose |
+| --- | --- |
+| **Name** | A name to tell it apart, such as Front counter. Each printer needs its own name. |
+| **Connection** | **Network**. |
+| **Vendor** | **Epson** or **Star**. A browser can reach only these two. |
+| **Address** | The printer's IP address, such as `192.168.1.50`. |
+| **Port** | Leave it empty, or 9100, and the till picks the printer's web port for you. See [HTTPS and the port](#https-and-the-port). |
+| **Printer Language** | **ESC/POS** for Epson. Star printers take **ESC/POS**, **StarPRNT** or **Star Line**. |
+| **Paper Width** | **80 mm** or **58 mm**, to match the roll, or set **Characters per Line** yourself. |
+| **Auto Cut** | On if the printer has a cutter. |
+| **Open Cash Drawer** | On if the cash drawer is plugged into this printer. See [Open the cash drawer](#open-the-cash-drawer). |
+| **Set as Default** | On for the printer that should open the drawer when more than one can. |
+
+3. Press **Test print** in the form. When the printer answers, the form says **Sent to** and the printer's name. The test never opens the drawer.
+4. Save. The printer joins the list with its vendor, address and, when on, **Opens cash drawer**.
+
+To change or remove a printer, open the menu on its row and choose **Edit printer** or **Delete printer**. The built-in **Print dialog** can't be changed or deleted.
+
+## Open the cash drawer
+
+A cash drawer plugged into a network printer opens:
+
+- after a sale that took cash into this till's drawer, including a sale where you handed back change;
+- when you record a **No sale** on the register.
+
+The drawer opens through a printer that has **Open Cash Drawer** on and speaks **ESC/POS**. A Star printer set to StarPRNT or Star Line can print, but can't open the drawer: choose ESC/POS for it. When more than one printer can open the drawer, the default one does.
+
+If the printer doesn't answer, the sale still completes. Open the drawer with its key.
+
+## HTTPS and the port
+
+The till reaches a network printer through the printer's own web service, not a raw socket. Which port it uses decides whether that is HTTPS or plain HTTP:
+
+| Printer | HTTPS port | HTTP port |
+| --- | --- | --- |
+| Epson (ePOS-Print) | 8043 | 8008 |
+| Star (WebPRNT) | 443 | 80 |
+
+With the port left empty or at 9100, the web app uses the HTTPS port when the POS itself is open over HTTPS, as it is on the hosted app. The printer's web printing service (ePOS-Print on Epson, WebPRNT on Star) must be on: your printer's manual shows how to check it.
+
+## If a printer doesn't print
+
+- **Couldn't print. Check the printer's address and that it is on.** The till didn't reach the printer. Check that the printer is on, on the same network as the till, and that the address matches its status sheet. A printer's address can change when it restarts, so give it a fixed address in your router if you can.
+- **The browser asks to access devices on your local network:** allow it. If someone blocked it, open the site settings from the icon at the left of the address bar, set **Local network** to **Allow**, then reload the POS.
+- **It fails in the web app over HTTPS:** the browser must trust the printer's certificate first. In the same browser, open `https://` and the printer's address, with `:8043` for Epson, accept the certificate warning, then go back to the POS and test print again.
+- **It fails with an HTTP port (8008 or 80) in the web app:** from a POS open over HTTPS, only Chrome or Edge 142 or newer can send to a printer over plain HTTP, once you allow local network access. Other browsers block it. Clear the **Port** field so the till uses the HTTPS port, then trust the certificate as above.
+- **The iOS app asks to find devices on your local network:** allow it. If you said no, turn on **Local Network** for MedusaPOS in the iPhone or iPad's **Settings** app.
+- **A browser can reach Epson and Star printers only. Choose Epson or Star.** Other printers aren't supported on the network. Print to them through the print dialog.
+- **This till opens the cash drawer only through an ESC/POS printer.** Turn off **Open Cash Drawer**, or set **Printer Language** to **ESC/POS**.
+- **Not available on this device** or **Not available on Android yet** on a printer's row: this till can't send to that printer. Use the print dialog.
+- **The receipt prints, but the text runs off the paper or wraps early:** match **Paper Width** or **Characters per Line** to your roll, or choose the Thermal template for that width.

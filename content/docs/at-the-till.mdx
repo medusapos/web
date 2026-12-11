@@ -57,11 +57,11 @@ Subtotal is every line before its own discount. Discount is every discount toget
 
 ## Print the receipt
 
-{/* Printing: medusapos/app@69f6f81 apps/expo/app/settings.tsx lines 225-240 (Settings › Printing: "Receipts print through this device's print dialog. Saved on this till only.", "Automatically print receipt after checkout", "The print window opens after each sale."), apps/expo/lib/printing-settings.ts (off by default, window.print()), e2e/order-receipt.spec.ts (Print receipt prints only the receipt). */}
+{/* Printing: medusapos/app@69f6f81 apps/expo/app/settings.tsx lines 225-240 (Settings › Printing: "Receipts print through this device's print dialog. Saved on this till only.", "Automatically print receipt after checkout", "The print window opens after each sale."), apps/expo/lib/printing-settings.ts (off by default, window.print()), e2e/order-receipt.spec.ts (Print receipt prints only the receipt). Since medusapos/app@5ee0052b the auto-print switch is in Cart Settings (apps/expo/components/cart-settings.tsx:120) and printing to a network printer is on /docs/receipt-printers. */}
 
-Tap **Print receipt** on the receipt. It opens the browser's print dialog, where you choose the printer and paper size. The page prints the receipt alone, without the rest of the screen.
+Tap **Print receipt** on the receipt. It opens the browser's print dialog, where you choose the printer and paper size. The page prints the receipt alone, without the rest of the screen. To print to an Epson or Star receipt printer on your network, see [Receipt printers](/docs/receipt-printers).
 
-To print every sale, turn on **Automatically print receipt after checkout** in **Settings → Printing**. It is off by default and is saved on this till only. The print dialog still opens after each sale.
+To print every sale, turn on **Automatically print receipt after checkout** in **Cart Settings**, the sliders button on the cart. It is off by default and is saved on this till only.
 
 ## Use a phone
 
