@@ -2,7 +2,7 @@
 title: Receipt printers
 description: Print receipts through the print dialog, add an Epson or Star network printer, open the cash drawer, and fix a printer the till can't reach.
 ---
-{/* Source: medusapos/app@5ee0052b, Settings › Printing (apps/expo/components/printers-group.tsx, receipt-templates.tsx; lib/printers.ts refusals, thermal-printing.ts network and drawer rules, lan-printer-fetch.ts), the paid screen's Template and Printer pickers (components/receipt-pickers.tsx), Cart Settings' auto-print switch, and TallyUI 6.24 PrinterForm and network sinks (ports and HTTPS), for queue item K5a (front desk ruling 2026-12-11). The app's Settings › Printing "Having trouble?" link opens this page, so its URL must not change. */}
+{/* Source: medusapos/app@5ee0052b and @3a811c85 (Gift Receipt, lib/receipt-templates.ts), Settings › Printing (apps/expo/components/printers-group.tsx, receipt-templates.tsx; lib/printers.ts refusals, thermal-printing.ts network and drawer rules, lan-printer-fetch.ts), the paid screen's Template and Printer pickers (components/receipt-pickers.tsx), Cart Settings' auto-print switch, and TallyUI 6.24 PrinterForm and network sinks (ports and HTTPS), for queue item K5a (front desk ruling 2026-12-11). The app's Settings › Printing "Having trouble?" link opens this page, so its URL must not change. */}
 
 Every till can print receipts through its print dialog, with no setup. An Epson or Star receipt printer on your network can also take thermal receipts directly and open the cash drawer. This page covers both, and what to check when a printer doesn't print.
 
@@ -19,14 +19,14 @@ USB and Bluetooth receipt printers aren't supported yet. Connect them to your co
 
 After a sale, the receipt shows two pickers above it:
 
-- **Template:** **Standard Receipt** (a full-page receipt), **Thermal Receipt (80mm)** or **Thermal Receipt (58mm)** (a receipt-roll layout).
-- **Printer:** **Auto — Print dialog**, or, for a Thermal template, one of your network printers.
+- **Template:** **Standard Receipt** (a full-page receipt), **Thermal Receipt (80mm)** and **Thermal Receipt (58mm)** (receipt-roll layouts), or **Gift Receipt** (the items without prices, with the sale note as a gift message and a return-policy line).
+- **Printer:** **Auto — Print dialog**, or, for a Thermal template, one of your network printers. A Gift Receipt always prints through the print dialog.
 
 Tap **Print receipt**. With the print dialog, choose the printer and paper size there. With a network printer, the receipt goes straight to it.
 
 To print every sale, turn on **Automatically print receipt after checkout** in **Cart Settings**, the sliders button on the cart. It is off by default and is saved on this till only. Each sale then prints with the template and printer picked on the receipt.
 
-In **Settings › Printing**, the **Receipt templates** list shows each template with its printer. In the web app, **Preview** shows a Thermal template with a sample sale. In the iOS and Android app, **Test print** sends that sample sale to the print dialog.
+In **Settings › Printing**, the **Receipt templates** list shows each template with its printer. In the web app, **Preview** shows a Thermal or Gift template with a sample sale. In the iOS and Android app, **Test print** sends that sample sale to the print dialog.
 
 ## Add a network printer
 
