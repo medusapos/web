@@ -83,7 +83,7 @@ test('the pay steps follow the hosted app\'s Checkout', () => {
 test('docs sidebar lists the store-owner pages in order', () => {
   const meta = JSON.parse(readFileSync(new URL('../content/docs/meta.json', import.meta.url), 'utf8'));
   assert.deepEqual(meta.pages, [
-    'index', 'quick-start', 'plugin-setup', 'at-the-till', 'barcode-scanners', 'registers',
+    'index', 'quick-start', 'plugin-setup', 'at-the-till', 'barcode-scanners', 'receipt-printers', 'registers',
     'troubleshooting', 'limitations', 'changelog',
   ]);
 });
@@ -299,7 +299,8 @@ test('at the till says how the receipt prints', () => {
   assert.match(till, /^## Print the receipt$/m, 'print: heading');
   assert.ok(till.indexOf('## Read the receipt') < till.indexOf('## Print the receipt'), 'print: after read the receipt');
   assert.ok(print.includes("Tap **Print receipt** on the receipt. It opens the browser's print dialog"), 'print: button and dialog');
-  assert.ok(print.includes('**Automatically print receipt after checkout** in **Settings → Printing**. It is off by default and is saved on this till only.'), 'print: auto-print setting');
+  assert.ok(print.includes('**Automatically print receipt after checkout** in **Cart Settings**, the sliders button on the cart. It is off by default and is saved on this till only.'), 'print: auto-print setting');
+  assert.ok(print.includes('[Receipt printers](/docs/receipt-printers)'), 'print: network printer page');
   assert.ok(print.includes('settings.tsx lines 225-240'), 'print: source cited');
   assert.ok(till.includes('[print it](#print-the-receipt)'), 'print: take-a-sale link');
   assert.ok(!/drawer|thermal|80 ?mm/i.test(print), 'print: no hardware claims');
@@ -916,4 +917,15 @@ test('the barcode scanner page stays at /docs/barcode-scanners', () => {
     assert.ok(scanners.includes(heading), heading);
   }
   assert.ok(!/WooCommerce|WCPOS|wizard/i.test(scanners), 'barcode-scanners: MedusaPOS facts only');
+});
+
+test('the receipt printer page stays at /docs/receipt-printers', () => {
+  // The app's Settings › Printing "Having trouble?" link opens this URL; never move it.
+  const printers = readFileSync(new URL('../content/docs/receipt-printers.mdx', import.meta.url), 'utf8');
+  assert.match(printers, /^title: Receipt printers$/m, 'receipt-printers: title');
+  assert.ok(printers.includes('Source: medusapos/app@5ee0052b'), 'receipt-printers: source');
+  for (const heading of ['## Print a receipt', '## Add a network printer', '## Open the cash drawer', '## HTTPS and the port', '## If a printer doesn\'t print']) {
+    assert.ok(printers.includes(heading), heading);
+  }
+  assert.ok(!/WooCommerce|WCPOS|wizard/i.test(printers), 'receipt-printers: MedusaPOS facts only');
 });
