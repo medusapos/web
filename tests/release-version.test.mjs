@@ -30,3 +30,18 @@ test('the home badge labels the release as the app', () => {
   assert.ok(!home.includes('Beta · version'), 'badge: unlabelled version gone');
   assert.ok(!/Beta · app \d/.test(home), 'badge: number not typed by hand');
 });
+
+test('the install lines name the site plugin version', () => {
+  const plugin = readFileSync('lib/site.ts', 'utf8').match(/pluginVersion: '(\d+\.\d+\.\d+)',/);
+  assert.ok(plugin);
+  const pluginVersion = plugin[1];
+  const install = /npm install @medusapos\/medusa-plugin@(\d+\.\d+\.\d+)/g;
+  const quickStart = [...readFileSync('content/docs/quick-start.mdx', 'utf8').matchAll(install)];
+  assert.ok(quickStart.length > 0);
+  for (const [, version] of quickStart) {
+    assert.equal(version, pluginVersion);
+  }
+  const changelog = [...readFileSync('content/docs/changelog.mdx', 'utf8').matchAll(install)];
+  assert.ok(changelog.length > 0);
+  assert.equal(changelog[0][1], pluginVersion);
+});

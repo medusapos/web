@@ -11,6 +11,9 @@ export const siteConfig = {
   // The MedusaPOS release the site describes (medusapos/app tag v0.2.0). The home page uses it;
   // tests/release-version.test.mjs keeps it equal to the changelog's newest entry and the docs.
   release: '0.2.0',
+  // The @medusapos/medusa-plugin version the docs tell stores to install (not the app's release above).
+  // tests/release-version.test.mjs keeps the install lines equal to it; scripts/check-plugin-version.mjs compares it with npm daily.
+  pluginVersion: '0.2.3',
   // The GitHub organisation, used as the Organization's sameAs in structured data.
   githubOrgUrl: 'https://github.com/medusapos',
   docsRepo: { user: 'medusapos', repo: 'web', branch: 'main' },
