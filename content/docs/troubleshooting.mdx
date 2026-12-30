@@ -9,7 +9,7 @@ description: Sync status, offline selling, orders that need attention, and what 
 ## Setup problems
 
 - **CORS errors:** check that both `ADMIN_CORS` and `AUTH_CORS` include the exact origin you opened, including HTTPS and any port. Restart the backend after changing them.
-- **Sign-in says "Could not reach the backend":** check the backend URL and that the backend is running. With a `localhost` backend, Chrome also needs the POS's permission to access your local network: allow it from the prompt, or from the site settings (the icon left of the address bar).
+- **Sign-in says "Could not reach the store. Check its address and your connection.":** check the store address, your connection, and that the backend is running. With a `localhost` backend, Chrome also needs the POS's permission to access your local network: allow it from the prompt, or from the site settings (the icon left of the address bar).
 - **"Missing shipping option":** configure a shipping option at the POS stock location, or set `shippingOptionId` in the plugin options and restart.
 - **Sign-in says "not supported yet":** multi-factor sign-in is not supported; use an admin account with email/password sign-in and no MFA.
 
