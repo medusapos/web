@@ -253,9 +253,13 @@ export default function HomePage() {
             <div>
               <h3 className="text-base font-semibold text-fd-foreground">Payments and receipts</h3>
               <ul className="mt-2 list-disc space-y-1.5 pl-6">
-                <li>charge cards, or handle refunds and returns</li>
-                <li>apply Medusa promotions or coupon codes (discounts are typed at the till)</li>
-                <li>take tips, email receipts or show sales reports</li>
+                {/* Sources for refunds, promotion codes and emailed receipts: content/docs/limitations.mdx (Not yet). */}
+                <li>charge cards</li>
+                <li>handle refunds and returns with plugin 0.2.3: from plugin 0.3.0 the till can</li>
+                <li>accept Medusa promotion codes (coupons) with plugin 0.2.3: from plugin 0.3.0 the till can</li>
+                <li>apply Medusa&apos;s automatic promotions</li>
+                <li>take tips</li>
+                <li>email receipts with plugin 0.2.3: from plugin 0.3.0 the till can, when your store has an email provider set up</li>
               </ul>
             </div>
             <div>
