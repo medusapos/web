@@ -13,7 +13,7 @@ export const siteConfig = {
   release: '0.2.0',
   // The @medusapos/medusa-plugin version the docs tell stores to install (not the app's release above).
   // tests/release-version.test.mjs keeps the install lines equal to it; scripts/check-plugin-version.mjs compares it with npm daily.
-  pluginVersion: '0.2.3',
+  pluginVersion: '0.9.0',
   // The GitHub organisation, used as the Organization's sameAs in structured data.
   githubOrgUrl: 'https://github.com/medusapos',
   docsRepo: { user: 'medusapos', repo: 'web', branch: 'main' },

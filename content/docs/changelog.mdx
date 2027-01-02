@@ -60,10 +60,10 @@ Update the plugin first (see [Update the plugin](#update-the-plugin)), then the 
 
 App 0.2.0 needs plugin 0.2.3 and its database migrations. RBAC is optional: plugin 0.2.3 is needed either way, because it has the register take-over this app uses, and it adds the POS roles for stores that turn RBAC on.
 
-In your Medusa store's directory:
+The hosted app has moved on since: it needs a newer plugin than 0.2.3, so this command installs 0.9.0. In your Medusa store's directory:
 
 ```sh
-npm install @medusapos/medusa-plugin@0.2.3
+npm install @medusapos/medusa-plugin@0.9.0
 npx medusa db:migrate
 ```
 
