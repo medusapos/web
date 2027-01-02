@@ -108,7 +108,7 @@ test('till features are task sections, not release sections', () => {
   for (const [name, source] of [['at-the-till', till], ['registers', registers], ['limitations', limitations]]) {
     assert.ok(!/New in 0\.2\.0/.test(source), name);
   }
-  const npmInstall = 'npm install @medusapos/medusa-plugin@0.2.3';
+  const npmInstall = 'npm install @medusapos/medusa-plugin@0.9.0';
   const quickStart = readFileSync(new URL('../content/docs/quick-start.mdx', import.meta.url), 'utf8');
   const pluginSetup = readFileSync(new URL('../content/docs/plugin-setup.mdx', import.meta.url), 'utf8');
   assert.ok(quickStart.includes(npmInstall), 'quick-start.mdx');
@@ -155,7 +155,7 @@ test('docs first load defers search and sidebar prefetch', () => {
 test('the docs say the plugin needs exactly Medusa 2.21.0', () => {
   const limits = readFileSync(new URL('../content/docs/limitations.mdx', import.meta.url), 'utf8');
   const quickStart = readFileSync(new URL('../content/docs/quick-start.mdx', import.meta.url), 'utf8');
-  assert.ok(limits.includes('- You need Medusa 2.21.0 exactly. Plugin 0.2.3 names that version, not a range,'), 'limitations: exact version');
+  assert.ok(limits.includes('- You need Medusa 2.21.0 exactly. Plugin 0.9.0 names that version, not a range,'), 'limitations: exact version');
   assert.ok(quickStart.includes('- A store on Medusa 2.21.0 exactly ([why this version](/docs/limitations#store-setup-limits))'), 'quick-start: exact version');
   const home = readFileSync(new URL('../app/(home)/page.tsx', import.meta.url), 'utf8');
   assert.ok(home.includes("The web app needs a store on{' '}") && home.includes('Medusa 2.21.0 exactly\n') && home.includes(', with the MedusaPOS plugin installed: a one-time job for whoever runs your Medusa backend.'), 'home: exact version');
@@ -167,7 +167,7 @@ test('the site says app.medusapos.com runs the latest build', () => {
   const home = readFileSync(new URL('../app/(home)/page.tsx', import.meta.url), 'utf8');
   const quickStart = readFileSync(new URL('../content/docs/quick-start.mdx', import.meta.url), 'utf8');
   assert.ok(!home.includes('the version you install today'), 'home: install-today framing');
-  assert.ok(home.includes('Every feature in this section works today at app.medusapos.com, the hosted app, with version 0.2.3 of the plugin in your store.'), 'home: hosted intro');
+  assert.ok(home.includes('Every feature in this section works today at app.medusapos.com, the hosted app, with version 0.9.0 of the plugin in your store.'), 'home: hosted intro');
   assert.ok(!home.includes('Everything below works today'), 'home: hosted intro says this section, not everything below');
   assert.ok(home.includes('runs the app&apos;s latest build, the same as app.medusapos.com.'), 'home: hosted build caption');
   assert.ok(home.includes('<li>keep an order note with plugin 0.2.3: the hosted app shows an Order note box'), 'home: order note limit');
@@ -408,9 +408,9 @@ test("the 2.21.0 requirement links Medusa's update guide", () => {
   const next = 'To ask for support for your version, [send feedback](/docs/troubleshooting#report-a-problem). Meanwhile, the [live demo](https://demo.medusapos.com/demo) shows the till without a store of your own.';
   const qs = readFileSync(new URL('../content/docs/quick-start.mdx', import.meta.url), 'utf8');
   const need = qs.slice(qs.indexOf('## What you need'), qs.indexOf('## Install the plugin')).replace(/\s+/g, ' ');
-  assert.ok(need.includes(`directory. ${guide} A store already on a newer version can't use plugin 0.2.3. ${next}`), 'update: quick start');
+  assert.ok(need.includes(`directory. ${guide} A store already on a newer version can't use plugin 0.9.0. ${next}`), 'update: quick start');
   const lim = readFileSync(new URL('../content/docs/limitations.mdx', import.meta.url), 'utf8');
-  assert.ok(lim.includes(`and \`@medusajs/framework\`. ${guide} A store already on a newer version can't use plugin 0.2.3. ${next}`), 'update: limitations');
+  assert.ok(lim.includes(`and \`@medusajs/framework\`. ${guide} A store already on a newer version can't use plugin 0.9.0. ${next}`), 'update: limitations');
   assert.ok([qs, lim].every((t) => !t.includes('move the store to 2.21.0 first') && !t.includes('move a store on another version')), 'newer: no move-down advice');
 });
 
@@ -492,7 +492,7 @@ test('wrapped code lines keep their indentation', () => {
 
 test('Configure your store shows the CORS lines', () => {
   const qs = readFileSync(new URL('../content/docs/quick-start.mdx', import.meta.url), 'utf8');
-  assert.ok(qs.includes('```text\nADMIN_CORS=<your existing origins>,https://app.medusapos.com\nAUTH_CORS=<your existing origins>,https://app.medusapos.com\n```'), 'cors: block inside step 1');
+  assert.ok(qs.includes('```text\nSTORE_CORS=<your existing origins>,https://app.medusapos.com\nADMIN_CORS=<your existing origins>,https://app.medusapos.com\nAUTH_CORS=<your existing origins>,https://app.medusapos.com\n```'), 'cors: block inside step 1');
   assert.ok(qs.includes('after\nthe origins already there and separated by a comma.'), 'cors: comma rule');
 });
 
